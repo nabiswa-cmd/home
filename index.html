@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Radiant Love</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(ellipse at center, #1a001f 0%, #000000 100%);
+      animation: fadeScene 3s ease-in forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeScene {
+      to { opacity: 1; }
+    }
+
+    .container {
+      position: relative;
+      width: 100vmin;
+      height: 100vmin;
+    }
+
+    .heart-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 50vmin;
+      height: 50vmin;
+      background-color: black;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 30px crimson;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .threads {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      animation: rotate 10s linear infinite;
+      z-index: 2;
+    }
+
+    .thread {
+      position: absolute;
+      width: 3px;
+      height: 100%;
+      background: red;
+      transform-origin: center bottom;
+      box-shadow: 0 0 10px red;
+    }
+
+    .thread:nth-child(n) {
+      transform: rotate(calc(30deg * var(--i)));
+    }
+
+    @keyframes rotate {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .heart {
+      font-size: 12vmin;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 2s infinite;
+      text-shadow: 0 0 20px red, 0 0 40px crimson;
+      z-index: 3;
+      pointer-events: none;
+      color: pink;
+      font-family: 'Cursive', sans-serif;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.8;
+      }
+    }
+
+    .message {
+      position: absolute;
+      bottom: -10vmin;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Cursive', sans-serif;
+      font-size: 4vmin;
+      color: pink;
+      text-shadow: 0 0 10px pink, 0 0 20px hotpink;
+      animation: fadeIn 3s ease-in-out infinite alternate;
+      z-index: 4;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0.5; transform: translateX(-50%) scale(0.95); }
+      to { opacity: 1; transform: translateX(-50%) scale(1.05); }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 10px white;
+      animation: sparkleOrbit 4s linear infinite;
+      z-index: 5;
+    }
+
+    .sparkle:nth-child(1) { top: 10%; left: 50%; animation-delay: 0s; }
+    .sparkle:nth-child(2) { top: 50%; left: 90%; animation-delay: 1s; }
+    .sparkle:nth-child(3) { top: 90%; left: 50%; animation-delay: 2s; }
+    .sparkle:nth-child(4) { top: 50%; left: 10%; animation-delay: 3s; }
+
+    @keyframes sparkleOrbit {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.5) rotate(180deg); opacity: 0.6; }
+      100% { transform: scale(1) rotate(360deg); opacity: 1; }
+    }
+
+    .petal {
+      position: fixed;
+      top: -5vh;
+      width: 20px;
+      height: 20px;
+      background: radial-gradient(circle at center, #ff4d6d 0%, #ff1a4d 80%);
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fall 8s linear infinite;
+      z-index: 0;
+    }
+
+    .petal1 { left: 10%; animation-delay: 0s; }
+    .petal2 { left: 30%; animation-delay: 2s; }
+    .petal3 { left: 50%; animation-delay: 4s; }
+    .petal4 { left: 70%; animation-delay: 1s; }
+    .petal5 { left: 90%; animation-delay: 3s; }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(50vh) rotate(180deg);
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(1); }
+      to { opacity: 1; transform: scale(1.5); }
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center; color:pink; text-shadow:0 0 20px hotpink;">I love you Lucy 💕</h1>
+
+  <!-- Background music -->
+  <audio autoplay loop>
+    <source src="https://example.com/blinding-lights-remix.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Twinkling stars -->
+  <div class="star" style="top:10%; left:20%;"></div>
+  <div class="star" style="top:30%; left:70%;"></div>
+  <div class="star" style="top:50%; left:40%;"></div>
+  <div class="star" style="top:80%; left:60%;"></div>
+  <div class="star" style="top:20%; left:90%;"></div>
+
+  <div class="container">
+    <div class="heart-bg">
+      <div class="threads">
+        <div class="thread" style="--i:0;"></div>
+        <div class="thread" style="--i:1;"></div>
+        <div class="thread" style="--i:2;"></div>
+        <div class="thread" style="--i:3;"></div>
+        <div class="thread" style="--i:4;"></div>
+        <div class="thread" style="--i:5;"></div>
+        <div class="thread" style="--i:6;"></div>
+        <div class="thread" style="--i:7;"></div>
+        <div class="thread" style="--i:8;"></div>
+        <div class="thread" style="--i:9;"></div>
+        <div class="thread" style="--i:10;"></div>
+        <div class="thread" style="--i:11;"></div>
+      </div>
+    </div>
+    <!-- Pulsing heart message -->
+    <div class="heart">I ❤️ Lucy 💕</div>
+
+    <!-- Glowing animated message -->
+    <div class="message">I love you Lucy 💕</div>
+    
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+  </div>
+
+  <!-- Falling petals -->
+  <div class="petal petal1"></div>
+  <div class="petal petal2"></div>
+  <div class="petal petal3"></div>
+  <div class="petal petal4"></div>
+  <div class="petal petal5"></div>
+</body>
+</html>
